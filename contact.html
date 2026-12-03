@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - Hamna's Developer Portfolio</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(0, 0, 33); /* Deep navy/indigo background */
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar (Consistent across all pages) */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+            padding: 0 20px;
+        }
+
+        nav .left {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: rgb(153, 153, 226);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1100px;
+            margin: 60px auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-subtitle {
+            color: gray;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .section-desc {
+            color: #d1d1e0;
+            max-width: 650px;
+            margin-bottom: 45px;
+            font-size: 1rem;
+        }
+
+        .purple-text {
+            color: rgb(170, 107, 228);
+        }
+
+        /* Two-Column Contact Layout */
+        .contact-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Left Column: Contact Info Cards */
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-card {
+            background-color: rgb(18, 18, 62);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid rgb(170, 107, 228);
+            border-top: 1px solid rgba(156, 151, 241, 0.2);
+            border-right: 1px solid rgba(156, 151, 241, 0.2);
+            border-bottom: 1px solid rgba(156, 151, 241, 0.2);
+        }
+
+        .info-card h3 {
+            color: rgb(170, 107, 228);
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .info-card p,
+        .info-card a {
+            color: #d1d1e0;
+            font-size: 0.95rem;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .info-card a:hover {
+            color: rgb(170, 107, 228);
+            text-decoration: underline;
+        }
+
+        /* Right Column: Contact Form */
+        .contact-form-box {
+            flex: 1.5;
+            min-width: 300px;
+            background-color: rgb(18, 18, 62);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(156, 151, 241, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #d1d1e0;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgb(0, 0, 33);
+            border: 1.5px solid rgba(156, 151, 241, 0.35);
+            border-radius: 6px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgb(170, 107, 228);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px 28px;
+            background-color: #1e2167;
+            color: white;
+            border: 2px solid white;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: rgb(170, 107, 228);
+            border-color: rgb(170, 107, 228);
+            color: rgb(0, 0, 33);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0e0e1a;
+            padding: 40px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-content h3 {
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            color: #d1d1e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            color: rgb(170, 107, 228);
+        }
+
+        .footer-rights {
+            text-align: center;
+            color: gray;
+            padding-top: 30px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .contact-form-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="left">Hamna's Portfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html" class="active">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Contact Content -->
+    <main>
+        <section class="contact-container">
+            <span class="section-subtitle">Get in touch</span>
+            <h1 class="section-title">Contact <span class="purple-text">Me</span></h1>
+            <p class="section-desc">
+                Have a question, project idea, or collaboration opportunity? Fill out the form below or reach out through my social links.
+            </p>
+
+            <div class="contact-grid">
+                <!-- Left Column: Direct Details -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3>Email</h3>
+                        <p><a href="mailto:hamna@example.com">hamna@example.com</a></p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>GitHub</h3>
+                        <p><a href="https://github.com" target="_blank">github.com/hamna</a></p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://linkedin.com" target="_blank">linkedin.com/in/hamna</a></p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Availability</h3>
+                        <p>Open for freelance projects and web development opportunities.</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Message Form -->
+                <div class="contact-form-box">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="What is this regarding?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Hamna's Developer Portfolio</h3>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                    <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-rights">
+            Copyright &#169; www.hamnasportfolio.com | All rights reserved
+        </div>
+    </footer>
+</body>
+</html>
