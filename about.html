@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Hamna's Developer Portfolio</title>
+    <!-- Google Fonts: Poppins (Matches typical modern developer portfolios) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(0, 0, 33); /* Deep navy/indigo background */
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar (Consistent with your Home Page) */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+            background-color: rgb(18, 18, 62);
+            padding: 0 20px;
+        }
+
+        nav .left {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: rgb(153, 153, 226);
+        }
+
+        /* About Section Container */
+        .about-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-subtitle {
+            color: gray;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .purple-text {
+            color: rgb(170, 107, 228);
+        }
+
+        /* Two-Column Bio Layout */
+        .about-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            border: 3px solid rgb(170, 107, 228);
+            box-shadow: 0 10px 30px rgba(170, 107, 228, 0.2);
+        }
+
+        .about-text {
+            flex: 1.5;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #d1d1e0;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        /* Personal Info Grid */
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+            padding: 20px;
+            background-color: rgb(18, 18, 62);
+            border-radius: 10px;
+            border-left: 4px solid rgb(170, 107, 228);
+        }
+
+        .info-item span {
+            color: rgb(170, 107, 228);
+            font-weight: 600;
+        }
+
+        /* Buttons (Matching your Hero Buttons) */
+        .btn-group {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background-color: #1e2167;
+            color: white;
+            border: 2px solid white;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: rgb(170, 107, 228);
+            border-color: rgb(170, 107, 228);
+            color: rgb(0, 0, 33);
+            font-weight: 600;
+        }
+
+        hr {
+            border: 0;
+            background: #9c97f1;
+            height: 1.2px;
+            margin: 60px auto;
+            max-width: 1100px;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            max-width: 1100px;
+            margin: 0 auto 80px auto;
+            padding: 0 20px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background-color: rgb(18, 18, 62);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(156, 151, 241, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgb(170, 107, 228);
+        }
+
+        .skill-card h3 {
+            color: rgb(170, 107, 228);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .skill-card p {
+            color: #b8b8d1;
+            font-size: 0.9rem;
+        }
+
+        /* Footer (Consistent with your Home Page) */
+        footer {
+            background-color: #0e0e1a;
+            padding: 40px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-content h3 {
+            font-size: 1.3rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links ul li a {
+            color: #d1d1e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            color: rgb(170, 107, 228);
+        }
+
+        .footer-rights {
+            text-align: center;
+            color: gray;
+            padding-top: 30px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+            nav ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <div class="left">Hamna's Portfolio</div>
+            <div class="right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact Me</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main About Content -->
+    <main>
+        <section class="about-container">
+            <span class="section-subtitle">Get to know me</span>
+            <h1 class="section-title">About <span class="purple-text">Me</span></h1>
+
+            <div class="about-grid">
+                <!-- Profile Picture Placeholder -->
+                <div class="about-image">
+                    <!-- Replace the src below with your actual photo or developer illustration -->
+                    <img src="https://via.placeholder.com/350x380/12123e/aa6be4?text=Hamna+Photo" alt="Hamna Developer">
+                </div>
+
+                <!-- Bio & Details -->
+                <div class="about-text">
+                    <h2>I'm <span class="purple-text">Hamna</span>, a Web Developer</h2>
+                    <p>
+                        Hello! I am a passionate web developer who enjoys building clean, responsive, and user-friendly websites. I love turning ideas into reality using code and continuously learning modern web technologies.
+                    </p>
+                    <p>
+                        Whether it's designing sleek user interfaces or building backend functionality, I focus on writing neat code and creating smooth experiences across all devices.
+                    </p>
+
+                    <!-- Quick Facts Box -->
+                    <div class="info-list">
+                        <div class="info-item"><span>Name:</span> Hamna</div>
+                        <div class="info-item"><span>Role:</span> Web Developer</div>
+                        <div class="info-item"><span>Experience:</span> Front-end & Back-end</div>
+                        <div class="info-item"><span>Availability:</span> Open to Projects</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="btn-group">
+                        <a href="resume.pdf" class="btn" download>Download Resume</a>
+                        <a href="contact.html" class="btn">Contact Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Technical Skills Section -->
+        <section class="skills-section">
+            <span class="section-subtitle">What I bring to the table</span>
+            <h2 class="section-title">My <span class="purple-text">Skills</span></h2>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML5 & CSS3</h3>
+                    <p>Building semantic, accessible, and responsive layouts with Flexbox and CSS Grid.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Creating dynamic, interactive web features and smooth DOM manipulation.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Node.js</h3>
+                    <p>Developing fast, scalable server-side applications and RESTful APIs.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Git & GitHub</h3>
+                    <p>Version control, collaborative workflows, and deploying projects online.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Hamna's Developer Portfolio</h3>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                    <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-rights">
+            Copyright &#169; www.hamnasportfolio.com | All rights reserved
+        </div>
+    </footer>
+
+</body>
+</html>
