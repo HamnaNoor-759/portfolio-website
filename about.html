@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Hamna's Developer Portfolio</title>
-    <!-- Google Fonts: Poppins (Matches typical modern developer portfolios) -->
+    <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
 
         .section-title {
             font-size: 2.5rem;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             color: white;
         }
 
@@ -85,32 +85,12 @@
             color: rgb(170, 107, 228);
         }
 
-        /* Two-Column Bio Layout */
-        .about-grid {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-
-        .about-image {
-            flex: 1;
-            min-width: 280px;
-            text-align: center;
-        }
-
-        .about-image img {
-            width: 100%;
-            max-width: 350px;
-            border-radius: 15px;
-            border: 3px solid rgb(170, 107, 228);
-            box-shadow: 0 10px 30px rgba(170, 107, 228, 0.2);
-        }
-
-        .about-text {
-            flex: 1.5;
-            min-width: 300px;
+        /* Full-Width Bio Layout (Without Image) */
+        .about-content-box {
+            background-color: rgb(18, 18, 62);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(156, 151, 241, 0.2);
         }
 
         .about-text h2 {
@@ -122,16 +102,17 @@
             color: #d1d1e0;
             margin-bottom: 20px;
             font-size: 1rem;
+            max-width: 850px;
         }
 
         /* Personal Info Grid */
         .info-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 15px;
-            margin: 25px 0;
+            margin: 30px 0;
             padding: 20px;
-            background-color: rgb(18, 18, 62);
+            background-color: rgb(0, 0, 33);
             border-radius: 10px;
             border-left: 4px solid rgb(170, 107, 228);
         }
@@ -146,6 +127,7 @@
             margin-top: 25px;
             display: flex;
             gap: 15px;
+            flex-wrap: wrap;
         }
 
         .btn {
@@ -274,6 +256,9 @@
             .section-title {
                 font-size: 2rem;
             }
+            .about-content-box {
+                padding: 25px;
+            }
         }
     </style>
 </head>
@@ -295,20 +280,13 @@
         </nav>
     </header>
 
-    <!-- Main About Content -->
+    <!-- Main About Content (No Image) -->
     <main>
         <section class="about-container">
             <span class="section-subtitle">Get to know me</span>
             <h1 class="section-title">About <span class="purple-text">Me</span></h1>
 
-            <div class="about-grid">
-                <!-- Profile Picture Placeholder -->
-                <div class="about-image">
-                    <!-- Replace the src below with your actual photo or developer illustration -->
-                    <img src="https://via.placeholder.com/350x380/12123e/aa6be4?text=Hamna+Photo" alt="Hamna Developer">
-                </div>
-
-                <!-- Bio & Details -->
+            <div class="about-content-box">
                 <div class="about-text">
                     <h2>I'm <span class="purple-text">Hamna</span>, a Web Developer</h2>
                     <p>
