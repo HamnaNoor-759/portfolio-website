@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Lab &amp; Now Page</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Interactive background canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* Top bar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .back-link {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .clock {
+      font-family: monospace;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Bento Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Progress bar inside Learning card */
+    .progress-wrap {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 999px;
+    }
+
+    /* Interactive Color Palette Generator card */
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .palette {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      flex: 1;
+      min-width: 100px;
+      height: 85px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .swatch:hover {
+      transform: scale(1.04);
+    }
+
+    .btn {
+      margin-top: 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <nav>
+      <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+      <div class="clock" id="clock">00:00:00</div>
+    </nav>
+
+    <header>
+      <h1>Lab &amp; What I'm Up To</h1>
+      <p>Click anywhere on the background to spawn particles, or test the mini tools below.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Card 1: Status -->
+      <div class="card">
+        <span class="card-tag">Right Now</span>
+        <h2><span class="status-dot"></span>Building &amp; Coding</h2>
+        <p>Working on new features for my portfolio website and experimenting with JavaScript Canvas animations.</p>
+      </div>
+
+      <!-- Card 2: Currently Learning -->
+      <div class="card">
+        <span class="card-tag">Learning</span>
+        <h2>JavaScript &amp; DOM</h2>
+        <p>Getting better at interactive animations, clean layouts, and responsive design.</p>
+        <div class="progress-wrap">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Quick Note / Fun Fact -->
+      <div class="card">
+        <span class="card-tag">Current Goal</span>
+        <h2>Ship 3 Mini Projects</h2>
+        <p>Building small, fun web apps every month to level up my front-end skills.</p>
+      </div>
+
+      <!-- Card 4: Interactive Palette Generator -->
+      <div class="card wide">
+        <span class="card-tag">Interactive Tool</span>
+        <h2>Quick Color Palette Generator</h2>
+        <p>Click the button to generate a new palette, or click any color box to copy its hex code.</p>
+        <div class="palette" id="palette"></div>
+        <button class="btn" id="genBtn">Generate New Colors</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. Color Palette Generator
+    const paletteEl = document.getElementById("palette");
+    const genBtn = document.getElementById("genBtn");
+
+    function randomHex() {
+      return "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+    }
+
+    function generatePalette() {
+      paletteEl.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const hex = randomHex();
+        const swatch = document.createElement("div");
+        swatch.className = "swatch";
+        swatch.style.background = hex;
+        swatch.textContent = hex;
+
+        swatch.addEventListener("click", () => {
+          navigator.clipboard.writeText(hex);
+          swatch.textContent = "Copied!";
+          setTimeout(() => (swatch.textContent = hex), 900);
+        });
+
+        paletteEl.appendChild(swatch);
+      }
+    }
+
+    genBtn.addEventListener("click", generatePalette);
+    generatePalette();
+
+    // 3. Interactive Click Particle Canvas
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    window.addEventListener("click", (e) => {
+      for (let i = 0; i < 18; i++) {
+        particles.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 6,
+          vy: (Math.random() - 0.5) * 6,
+          size: Math.random() * 4 + 2,
+          life: 1,
+          color: Math.random() > 0.5 ? "#38bdf8" : "#a855f7"
+        });
+      }
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.02;
+
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+
+</body>
+</html>
