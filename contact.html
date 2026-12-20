@@ -377,12 +377,14 @@
         </div>
     </footer>
     <script>
-  const nav = document.querySelector("nav");
-  if (nav && !nav.querySelector('a[href="lab.html"]')) {
-    const labLink = document.createElement("a");
-    labLink.href = "lab.html";
-    labLink.textContent = "Lab";
-    nav.appendChild(labLink);
+    const navUl = document.querySelector("header nav .right ul");
+    if (navUl && !navUl.querySelector('a[href="lab.html"]')) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "lab.html";
+    a.textContent = "Lab";
+    li.appendChild(a);
+    navUl.appendChild(li);
   }
 </script>
 </body>
