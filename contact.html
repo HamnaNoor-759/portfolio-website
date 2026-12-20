@@ -376,5 +376,14 @@
             Copyright &#169; www.hamnasportfolio.com | All rights reserved
         </div>
     </footer>
+    <script>
+  const nav = document.querySelector("nav");
+  if (nav && !nav.querySelector('a[href="lab.html"]')) {
+    const labLink = document.createElement("a");
+    labLink.href = "lab.html";
+    labLink.textContent = "Lab";
+    nav.appendChild(labLink);
+  }
+</script>
 </body>
 </html>
